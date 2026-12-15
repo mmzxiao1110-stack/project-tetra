@@ -1,0 +1,39 @@
+{
+  "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
+  "applicationId": "io.tetra.game",
+  "version": "1.0.0",
+  "defaultMode": "window",
+  "documentRoot": "/resources/",
+  "url": "/index.html",
+  "enableServer": true,
+  "enableNativeAPI": false,
+  "tokenSecurity": "one-time",
+  "logging": {
+    "enabled": false,
+    "writeToLogFile": false
+  },
+  "nativeAllowList": [],
+  "modes": {
+    "window": {
+      "title": "Tetra",
+      "width": 1280,
+      "height": 800,
+      "minWidth": 480,
+      "minHeight": 560,
+      "center": true,
+      "icon": "/resources/icon.png",
+      "enableInspector": false,
+      "useSavedState": true,
+      "resizable": true
+    }
+  },
+  "cli": {
+    "binaryName": "Tetra",
+    "resourcesPath": "/resources/",
+    "extensionsPath": "/extensions/",
+    "binaryVersion": "6.11.0",
+    "clientVersion": "6.4.0",
+    "distributionPath": "/dist"
+  },
+  "port": 47913
+}

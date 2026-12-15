@@ -1,0 +1,7 @@
+node_modules
+dist
+desktop/bin
+desktop/dist
+desktop/resources
+*.log
+.DS_Store
