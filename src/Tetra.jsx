@@ -203,8 +203,8 @@ function useSize() {
    ============================================================ */
 /**
  * One square of a piece, as a pixel tile: a dark rim with rounded pixel
- * corners, a lit top edge, a body lighter above than below, a shadow line
- * inside the right and bottom, and a glint top-left. Small tiles keep only
+ * corners, a lit top edge, a body lighter above than below, and a glint
+ * top-left. Small tiles keep only
  * the rim and the two-tone body. `ghost` is the landing guide, `slot` a faint empty square.
  */
 function Ink({ size, color, stroke, fluid = false, className, style }) {
@@ -226,7 +226,6 @@ function Ink({ size, color, stroke, fluid = false, className, style }) {
     if (art >= 8) {
       L.push(
         at(c.hi, px(2), px(2), px(2), PX), at(c.hi, px(2), px(3), PX, PX),
-        at(c.dark, less(3), px(3), PX, less(6)), at(c.dark, px(3), less(3), less(5), PX),
         at(c.light, px(2), PX, less(4), PX),
       );
     }
