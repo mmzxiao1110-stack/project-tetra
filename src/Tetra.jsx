@@ -73,7 +73,7 @@ const CLIP = `polygon(0 ${px(2)}, ${PX} ${px(2)}, ${PX} ${PX}, ${px(2)} ${PX}, $
 const CLIP1 = `polygon(${PX} 0, calc(100% - ${PX}) 0, calc(100% - ${PX}) ${PX}, 100% ${PX}, 100% calc(100% - ${PX}), calc(100% - ${PX}) calc(100% - ${PX}), calc(100% - ${PX}) 100%, ${PX} 100%, ${PX} calc(100% - ${PX}), 0 calc(100% - ${PX}), 0 ${PX}, ${PX} ${PX})`;
 /** A clear glass pane: faintly frosted, lit along the top and left, shaded below. */
 const GLASS = {
-  background: "color-mix(in srgb, var(--tb-text) 8%, transparent)",
+  background: "#2A2931",
   boxShadow: `inset 0 ${PX} 0 color-mix(in srgb, var(--tb-text) 24%, transparent), inset ${PX} 0 0 color-mix(in srgb, var(--tb-text) 12%, transparent), inset 0 calc(var(--p) * -1) 0 rgba(0,0,0,.28), inset calc(var(--p) * -1) 0 0 rgba(0,0,0,.14)`,
 };
 const BEVEL = `inset ${PX} ${PX} 0 var(--tb-edge), inset calc(var(--p) * -1) calc(var(--p) * -1) 0 var(--tb-shade)`;
@@ -201,9 +201,15 @@ function useSize() {
 /* ============================================================
    SHARED VIEWS
    ============================================================ */
-/** The stroke style the player picked in Theme. Read by every Ink. */
-/** One square of a piece: a flat fill with a dark edge. `ghost` is the landing guide, `slot` a faint empty square. */
+/**
+ * One square of a piece, as a pixel tile: a dark rim with rounded pixel
+ * corners, a lit top edge, a body lighter above than below, a shadow line
+ * inside the right and bottom, and a glint top-left. Small tiles keep only
+ * the rim and the two-tone body. `ghost` is the landing guide, `slot` a faint empty square.
+ */
 function Ink({ size, color, stroke, fluid = false, className, style }) {
+  const P = usePx();
+  const art = Math.round(size / P);
   const box = fluid ? "100%" : size;
   const base = { width: box, height: box, boxSizing: "border-box", pointerEvents: "none", flexShrink: 0 };
   const c = tileShades(color);
@@ -213,7 +219,19 @@ function Ink({ size, color, stroke, fluid = false, className, style }) {
   } else if (stroke === "slot") {
     look = { background: `color-mix(in srgb, ${color} 14%, transparent)`, boxShadow: `inset 0 0 0 ${PX} color-mix(in srgb, ${color} 40%, transparent)` };
   } else {
-    look = { background: `linear-gradient(${c.base}, ${c.base}) 0 0 / calc(100% - ${PX}) calc(100% - ${PX}) no-repeat, ${c.dark}` };
+    const at = (col, x, y, w, h) => `linear-gradient(${col}, ${col}) ${x} ${y} / ${w} ${h} no-repeat`;
+    const less = (k) => `calc(100% - ${px(k)})`;
+    const low = `color-mix(in srgb, ${c.base} 84%, ${c.dark})`;
+    const L = [];
+    if (art >= 8) {
+      L.push(
+        at(c.hi, px(2), px(2), px(2), PX), at(c.hi, px(2), px(3), PX, PX),
+        at(c.dark, less(3), px(3), PX, less(6)), at(c.dark, px(3), less(3), less(5), PX),
+        at(c.light, px(2), PX, less(4), PX),
+      );
+    }
+    L.push(at(c.base, PX, PX, less(2), "50%"), at(low, PX, PX, less(2), less(2)), c.dark);
+    look = { background: L.join(", "), clipPath: art >= 8 ? CLIP : art >= 5 ? CLIP1 : undefined };
   }
   return <div aria-hidden="true" className={className} style={{ ...base, ...look, ...style }} />;
 }
