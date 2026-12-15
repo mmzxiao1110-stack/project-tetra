@@ -1,6 +1,6 @@
 # Tetra
 
-A minimal pixel block game: ranked Blitz 1v1, Marathon, Sprint (40 lines) and Ultra (2 minutes), with replays and T-Terminal (players and leaderboards). Dark grey, no backgrounds, no music. The sounds are short recorded samples in the style of Teserra (a real keyboard click for every touch), varied a little on every play so nothing repeats exactly.
+A minimal pixel block game: ranked Blitz 1v1, Marathon, Sprint (40 lines) and Ultra (2 minutes), with replays and T-Terminal (players and leaderboards). Dark grey, no backgrounds, no music. Every sound is one real keyboard-click recording, played back like someone typing (pitched, muffled, in quick uneven runs), so nothing is synthesised and nothing repeats exactly.
 
 Tetra plays on the Tesella server (`wss://tesella.io/ws`). Set `VITE_SERVER_URL` at build time to use another one.
 
@@ -27,7 +27,7 @@ Output goes to `dist/`: the game (`index.html`) and T-Terminal (`terminal.html`)
 npm run desktop
 ```
 
-This builds the game and wraps it with [Neutralinojs](https://neutralino.js.org) into one file, `desktop/dist/Tetra/Tetra-win_x64.exe` (about 3 MB). It uses the WebView2 runtime that ships with Windows 10 and 11. The same command also produces Linux and macOS builds.
+This builds the game (with a fresh build id, so the app never shows a cached page) and wraps it with [Neutralinojs](https://neutralino.js.org) into one file, `desktop/dist/Tetra/Tetra-win_x64.exe` (about 3 MB). It uses the WebView2 runtime that ships with Windows 10 and 11. The same command also produces Linux and macOS builds.
 
 ## Layout
 

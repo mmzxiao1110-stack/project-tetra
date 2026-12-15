@@ -5,7 +5,7 @@ import { createRoot } from "react-dom/client";
 import "../fonts.css";
 import "../index.css";
 import { THEME_VARS } from "../theme.js";
-import { VERSION_LABEL } from "../version.js";
+import { VERSION_LABEL, BUILD } from "../version.js";
 
 const px = (n) => `calc(var(--p) * ${n})`;
 
@@ -62,7 +62,7 @@ export function SiteShell({ children, maxWidth = 760 }) {
       `}</style>
       <div className="font-mono min-h-screen flex flex-col items-center" style={{ color: "var(--tb-text)" }}>
         <nav className="w-full flex justify-start" style={{ padding: `${px(4)} ${px(4)}`, maxWidth }}>
-          <a href="index.html" className="tb-t no-underline flex items-center" style={{ height: px(14), padding: `0 ${px(4)}`, color: "var(--tb-dim)", ...panel() }}>‹ BACK TO GAME</a>
+          <a href={`index.html?b=${BUILD}`} className="tb-t no-underline flex items-center" style={{ height: px(14), padding: `0 ${px(4)}`, color: "var(--tb-dim)", ...panel() }}>‹ BACK TO GAME</a>
         </nav>
         <main className="w-full flex-1" style={{ maxWidth, padding: `${px(2)} ${px(4)} ${px(10)}` }}>{children}</main>
         <footer className="tb-t" style={{ padding: px(6), color: "var(--tb-dim)" }}>TETRA {VERSION_LABEL}</footer>

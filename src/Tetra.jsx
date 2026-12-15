@@ -11,7 +11,7 @@ import {
 import { replays } from "./replays.js";
 import { RANKS, PLACEMENT_GAMES, rankIndexFor, rankProgress } from "../shared/glicko.js";
 import { net, IS_SECURE } from "./net.js";
-import { VERSION_LABEL } from "./version.js";
+import { VERSION_LABEL, BUILD } from "./version.js";
 import { sfx, setVolume, core, unlock } from "./sfx.js";
 import { THEME, THEME_VARS } from "./theme.js";
 import { SPRINT_ACTIONS, getSprintKeys, subscribeSprintKeys, setSprintKey, resetSprintKeys, sprintActionFor, mouseName, mouseLabel, keyLabel } from "./sprintKeys.js";
@@ -804,7 +804,7 @@ function AccountModal({ profile, onLogout, onClose, onDelete }) {
             </div>
           </div>
         </div>
-        <a href={`terminal.html#/player/${encodeURIComponent(profile.name)}`} className="tb-t" style={{ color: UI.dim, textDecoration: "underline", textUnderlineOffset: 2 }}>YOUR RECORD ON T-TERMINAL</a>
+        <a href={`terminal.html?b=${BUILD}#/player/${encodeURIComponent(profile.name)}`} className="tb-t" style={{ color: UI.dim, textDecoration: "underline", textUnderlineOffset: 2 }}>YOUR RECORD ON T-TERMINAL</a>
         <button onClick={onLogout} className="w-full tb-t flex items-center justify-center gap-2" style={{ height: 40, ...sk(UI.line), color: UI.dim }}>
           <LogOut size={13} /> SIGN OUT
         </button>
@@ -2727,7 +2727,7 @@ function Menu({ status, profile, onPick, onLogout, volume, setVolume, rename }) 
         </button>
         <div className="grid grid-cols-2" style={{ gap: 10 }}>
           {small("REPLAYS", () => onPick("REPLAYS"))}
-          <a href="terminal.html" className="tb-t flex items-center justify-center no-underline" style={{ height: 34, ...flatBtn }}>T-TERMINAL</a>
+          <a href={`terminal.html?b=${BUILD}`} className="tb-t flex items-center justify-center no-underline" style={{ height: 34, ...flatBtn }}>T-TERMINAL</a>
           {small(authed ? (profile?.name || "ACCOUNT").toUpperCase() : "LOG IN", () => setModal(authed ? "ACCOUNT" : "login"), authed && !verified ? { color: GOLD } : null)}
           {small("SETTINGS", () => setModal("SETTINGS"))}
         </div>

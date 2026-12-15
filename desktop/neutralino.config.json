@@ -1,10 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
   "applicationId": "io.tetra.game",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "defaultMode": "window",
   "documentRoot": "/resources/",
-  "url": "/index.html",
+  "url": "/index.html?b=mxox32gr",
   "enableServer": true,
   "enableNativeAPI": false,
   "tokenSecurity": "one-time",

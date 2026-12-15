@@ -1,14 +1,14 @@
 {
   "name": "project-tetra",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "desktop": "vite build && rm -rf desktop/resources && cp -r dist desktop/resources && cp desktop/icon.png desktop/resources/ && cd desktop && npx -y @neutralinojs/neu update && npx -y @neutralinojs/neu build --release --embed-resources"
+    "desktop": "node desktop/build.mjs"
   },
   "dependencies": {
     "react": "^19.2.8",
